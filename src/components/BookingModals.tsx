@@ -53,6 +53,7 @@ export function BookingFormModal({ bookingId, hallId, date, slot }: { bookingId?
       if (!/^01[0125]\d{8}$/.test(newCustomer.phone.trim())) return setError('رقم الهاتف غير صحيح (مثال: 01012345678).');
     } else if (!cid) return setError('اختر العميل.');
     if (!form.date) return setError('اختر التاريخ.');
+    if (form.deposit < 0 || form.deposit > form.basePrice) return setError('مبلغ المقدم يجب أن يكون بين صفر وسعر الحجز.');
     if (customerMode === 'new') cid = s.addCustomer({ ...newCustomer, name: newCustomer.name.trim(), phone: newCustomer.phone.trim(), email: newCustomer.email || undefined }).id;
 
     const payload = { customerId: cid, hallId: form.hallId, planId: form.planId, date: form.date, slot: form.slot, eventType: form.eventType, guests: Number(form.guests), basePrice: Number(form.basePrice), status: form.status, notes: form.notes };
@@ -280,6 +281,7 @@ export function PaymentModal({ bookingId }: { bookingId: string }) {
   const back = () => open({ kind: 'bookingDetails', bookingId });
   const save = () => {
     if (p.amount <= 0) return notify('أدخل مبلغاً صحيحاً', 'err');
+    if (p.amount > remainingOf(b)) return notify(`المبلغ أكبر من المتبقي (${fmtMoney(remainingOf(b))})`, 'err');
     s.addPayment(bookingId, p);
     notify('تم تسجيل الدفعة');
     back();
