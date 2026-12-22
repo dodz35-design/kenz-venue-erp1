@@ -38,6 +38,7 @@ export function BookingFormModal({ bookingId, hallId, date, slot }: { bookingId?
   const slotState = (sl: Slot) => s.findConflict(form.hallId, form.date, sl, existing?.id);
   const conflict = slotState(form.slot);
   const overCapacity = form.guests > hall.maxGuests;
+  const underCapacity = form.guests > 0 && form.guests < hall.minGuests;
   const matches = useMemo(() => {
     const q = customerQuery.trim();
     return s.customers.filter((c) => !q || c.name.includes(q) || c.phone.includes(q)).slice(0, 8);
@@ -115,7 +116,7 @@ export function BookingFormModal({ bookingId, hallId, date, slot }: { bookingId?
               <select className="input" value={form.eventType} onChange={(e) => set('eventType', e.target.value)}>{EVENT_TYPES.map((t) => <option key={t}>{t}</option>)}</select>
             </Field>
             <Field label="عدد الضيوف">
-              <input type="number" className={cx('input num', overCapacity && 'border-rose-400')} value={form.guests} min={1} onChange={(e) => set('guests', Number(e.target.value))} />
+              <input type="number" className={cx('input num', overCapacity && 'border-rose-400', underCapacity && 'border-amber-400')} value={form.guests} min={1} onChange={(e) => set('guests', Number(e.target.value))} />
             </Field>
             <Field label="الباقة / الخطة" className="col-span-2">
               <select className="input" value={form.planId} onChange={(e) => { const p = s.plans.find((x) => x.id === e.target.value)!; setForm((f) => ({ ...f, planId: p.id, basePrice: p.price })); }}>
@@ -132,6 +133,7 @@ export function BookingFormModal({ bookingId, hallId, date, slot }: { bookingId?
             </Field>
           </div>
           {overCapacity && <p className="text-xs text-rose-600">سعة {hall.name} القصوى {hall.maxGuests} ضيف.</p>}
+          {underCapacity && <p className="text-xs text-amber-600">تنبيه: عدد الضيوف أقل من الحد الأدنى لـ {hall.name} ({hall.minGuests} ضيف). يمكنك المتابعة أو اختيار قاعة أصغر.</p>}
         </section>
 
         <section className="space-y-3">
