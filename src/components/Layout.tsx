@@ -17,12 +17,12 @@ export function Layout({ route, children }: { route: string; children: ReactNode
     <div className="min-h-screen">
       <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-[1440px] items-center gap-3 px-3 sm:px-5">
-          <button className="btn-ghost btn-sm lg:hidden" onClick={() => setOpen(!open)} aria-label="القائمة">{open ? <X size={20} /> : <Menu size={20} />}</button>
+          <button className="btn-ghost btn-sm xl:hidden" onClick={() => setOpen(!open)} aria-label="القائمة">{open ? <X size={20} /> : <Menu size={20} />}</button>
           <a href="#/" className="flex items-center gap-2">
             <span className="grid h-9 w-9 place-items-center rounded-lg bg-primary-700 text-white"><Building2 size={20} /></span>
             <span className="leading-tight"><b className="block text-sm text-slate-900">{VENUE.name}</b><span className="text-[11px] text-slate-500">منظومة إدارة القاعات</span></span>
           </a>
-          <nav className="mx-2 hidden flex-1 items-center gap-0.5 overflow-x-auto lg:flex">
+          <nav className="mx-2 hidden flex-1 items-center gap-0.5 overflow-x-auto xl:flex">
             {items.map((n) => (
               <button key={n.route} onClick={() => go(n.route === 'dashboard' ? '' : n.route)}
                 className={cx('whitespace-nowrap rounded-md px-2.5 py-1.5 text-[13px] font-semibold', route === n.route ? 'bg-primary-50 text-primary-700' : 'text-slate-600 hover:bg-slate-100')}>{n.label}</button>
@@ -34,7 +34,7 @@ export function Layout({ route, children }: { route: string; children: ReactNode
           </button>
         </div>
         {open && (
-          <nav className="grid grid-cols-2 gap-1 border-t border-slate-100 p-2 lg:hidden">
+          <nav className="grid grid-cols-2 gap-1 border-t border-slate-100 p-2 sm:grid-cols-3 xl:hidden">
             {items.map((n) => (
               <button key={n.route} onClick={() => { go(n.route === 'dashboard' ? '' : n.route); setOpen(false); }}
                 className={cx('flex items-center gap-2 rounded-md px-3 py-2 text-sm font-semibold', route === n.route ? 'bg-primary-50 text-primary-700' : 'text-slate-600')}>
