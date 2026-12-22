@@ -8,11 +8,13 @@ import Customers from './pages/Customers';
 import Vendors from './pages/Vendors';
 import Purchases from './pages/Purchases';
 import Inventory from './pages/Inventory';
+import Halls from './pages/Halls';
 import { CashFlow, Profitability, EventProfit, EventCost, Adjustments, IncomeStatement } from './pages/Finance';
 
 const PAGES: Record<string, () => JSX.Element> = {
   dashboard: Dashboard,
   bookings: Bookings,
+  halls: Halls,
   customers: Customers,
   vendors: Vendors,
   purchases: Purchases,

@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import { clearImages } from '../lib/imageStore';
 import type { Adjustment, Booking, BookingStatus, Customer, Expense, Hall, InventoryItem, Payment, Plan, Slot, Vendor } from '../lib/types';
 import { BLOCKING_STATUSES } from '../lib/constants';
 import { pad, todayISO, uid } from '../lib/utils';
@@ -33,6 +34,8 @@ interface Actions {
   updateItem: (id: string, patch: Partial<InventoryItem>) => void;
   adjustStock: (itemId: string, delta: number, reason: string) => void;
   updateHall: (id: string, patch: Partial<Omit<Hall, 'id'>>) => void;
+  addHall: (h: Omit<Hall, 'id'>) => Hall;
+  removeHall: (id: string) => { ok: true } | { ok: false; error: string };
   resetDemo: () => void;
 }
 
@@ -133,7 +136,23 @@ export const useStore = create<Store>()(
           };
         }),
 
-      resetDemo: () => set(() => ({ ...buildSeed() })),
+      addHall: (h) => {
+        const hall: Hall = { images: [], ...h, id: uid('h') };
+        set((s) => ({ halls: [...s.halls, hall] }));
+        return hall;
+      },
+
+      // Halls with bookings (any status) are kept to preserve booking history and reports.
+      removeHall: (id) => {
+        const { halls, bookings } = get();
+        if (halls.length <= 1) return { ok: false, error: 'يجب أن تبقى قاعة واحدة على الأقل.' };
+        const n = bookings.filter((b) => b.hallId === id).length;
+        if (n) return { ok: false, error: `لا يمكن حذف القاعة لوجود ${n} حجز مرتبط بها.` };
+        set((s) => ({ halls: s.halls.filter((h) => h.id !== id), expenses: s.expenses.map((e) => (e.hallId === id ? { ...e, hallId: null } : e)) }));
+        return { ok: true };
+      },
+
+      resetDemo: () => { void clearImages(); set(() => ({ ...buildSeed() })); },
     }),
     {
       name: 'kenz-hall-erp-v2',

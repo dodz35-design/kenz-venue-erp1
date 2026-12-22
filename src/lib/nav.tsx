@@ -1,10 +1,11 @@
-import { CalendarCheck, Users, Truck, ShoppingCart, Warehouse, Droplets, TrendingUp, PartyPopper, Calculator, BadgePercent, FileSpreadsheet, LayoutDashboard } from 'lucide-react';
+import { CalendarCheck, Users, Truck, ShoppingCart, Warehouse, Droplets, TrendingUp, PartyPopper, Calculator, BadgePercent, FileSpreadsheet, LayoutDashboard, Building2 } from 'lucide-react';
 import type { ReactNode } from 'react';
 
 export interface NavItem { route: string; label: string; desc: string; icon: ReactNode; group: 'ops' | 'finance' }
 
 export const NAV: NavItem[] = [
   { route: 'bookings', label: 'حجوزات', desc: 'محرك الحجز وجدول المناسبات', icon: <CalendarCheck size={22} />, group: 'ops' },
+  { route: 'halls', label: 'القاعات', desc: 'إضافة وحذف القاعات وصورها', icon: <Building2 size={22} />, group: 'ops' },
   { route: 'customers', label: 'عملاء', desc: 'قاعدة بيانات العملاء وسجلهم', icon: <Users size={22} />, group: 'ops' },
   { route: 'vendors', label: 'موردين', desc: 'تموين، إضاءة، ديكور، صوت', icon: <Truck size={22} />, group: 'ops' },
   { route: 'purchases', label: 'مشتريات', desc: 'تسجيل المصروفات والمشتريات', icon: <ShoppingCart size={22} />, group: 'ops' },

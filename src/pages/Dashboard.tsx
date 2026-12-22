@@ -1,12 +1,11 @@
 import { useMemo } from 'react';
-import { CalendarPlus, LayoutGrid, Wallet, TrendingUp, CalendarCheck, AlertTriangle, ChevronLeft } from 'lucide-react';
+import { CalendarPlus, LayoutGrid, Wallet, TrendingUp, CalendarCheck, AlertTriangle, ChevronLeft, Building2 } from 'lucide-react';
 import { useStore } from '../store/useStore';
 import { useUI } from '../lib/ui-state';
 import { ExpenseAnalysis, RecentExpensesButton, SubscriptionsList } from '../components/DashboardWidgets';
 import { AvailabilityCalendar } from '../components/AvailabilityCalendar';
 import { BookingsTable } from '../components/BookingsTable';
 import { StatCard } from '../components/ui';
-import { HallsButton } from '../components/HallsModal';
 import { NAV } from '../lib/nav';
 import { go } from '../lib/router';
 import { VENUE } from '../lib/constants';
@@ -74,7 +73,7 @@ export default function Dashboard() {
         <div className="card-header">
           <h2 className="card-title"><LayoutGrid size={18} className="text-primary-600" />لوحة القاعات — كل المناسبات</h2>
           <div className="flex gap-2">
-            <HallsButton />
+            <button className="btn-secondary btn-sm" onClick={() => go('halls')}><Building2 size={14} />إدارة القاعات</button>
             <button className="btn-primary btn-sm" onClick={() => open({ kind: 'booking' })}><CalendarPlus size={14} />حجز جديد</button>
           </div>
         </div>

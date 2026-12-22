@@ -10,6 +10,7 @@ export interface Hall {
   style: string;
   minGuests: number;
   maxGuests: number;
+  images?: string[];
 }
 
 export interface Plan {
