@@ -48,7 +48,7 @@ export default function Dashboard() {
         <div className="relative max-w-2xl">
           <span className="inline-block rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-primary-100">{VENUE.name} · {VENUE.nameEn}</span>
           <h1 className="mt-3 text-2xl font-bold leading-snug sm:text-4xl">منظومة متكاملة لإدارة قاعتك باحترافية</h1>
-          <p className="mt-2 text-sm text-primary-100 sm:text-base">الحجوزات، العملاء، الموردين، المشتريات، المخازن والتقارير المالية — في لوحة تحكم واحدة لقاعات {s.halls.map((h, i) => <span key={h.id}>{i > 0 && '، '}<bdi>{h.name}</bdi></span>)}.</p>
+          <p className="mt-2 text-sm text-primary-100 sm:text-base">الحجوزات، العملاء، الموردين، المشتريات، المخازن والتقارير المالية — في لوحة تحكم واحدة لقاعات {s.halls.map((h, i) => <span key={h.id}>{i > 0 && '، '}<bdi className="whitespace-nowrap">{h.name}</bdi></span>)}.</p>
           <div className="mt-5 flex flex-wrap gap-2">
             <button className="btn bg-white text-primary-800 hover:bg-primary-50" onClick={() => open({ kind: 'booking' })}><CalendarPlus size={16} />حجز جديد</button>
             <RecentExpensesButton />
