@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import type { Adjustment, Booking, BookingStatus, Customer, Expense, InventoryItem, Payment, Plan, Slot, Vendor } from '../lib/types';
+import type { Adjustment, Booking, BookingStatus, Customer, Expense, Hall, InventoryItem, Payment, Plan, Slot, Vendor } from '../lib/types';
 import { BLOCKING_STATUSES } from '../lib/constants';
 import { pad, todayISO, uid } from '../lib/utils';
 import { buildSeed, type SeedData } from './seed';
@@ -32,6 +32,7 @@ interface Actions {
   addItem: (i: Omit<InventoryItem, 'id'>) => void;
   updateItem: (id: string, patch: Partial<InventoryItem>) => void;
   adjustStock: (itemId: string, delta: number, reason: string) => void;
+  updateHall: (id: string, patch: Partial<Omit<Hall, 'id'>>) => void;
   resetDemo: () => void;
 }
 
@@ -121,8 +122,37 @@ export const useStore = create<Store>()(
           stockMoves: [{ id: uid('m'), itemId, delta, reason, date: todayISO() }, ...s.stockMoves],
         })),
 
+      // Renaming a hall also renames inventory locations that used the old name.
+      updateHall: (id, patch) =>
+        set((s) => {
+          const old = s.halls.find((h) => h.id === id);
+          const rename = patch.name && old && patch.name !== old.name;
+          return {
+            halls: s.halls.map((h) => (h.id === id ? { ...h, ...patch } : h)),
+            inventory: rename ? s.inventory.map((i) => (i.location === old.name ? { ...i, location: patch.name! } : i)) : s.inventory,
+          };
+        }),
+
       resetDemo: () => set(() => ({ ...buildSeed() })),
     }),
-    { name: 'kenz-hall-erp-v2', version: 2 },
+    {
+      name: 'kenz-hall-erp-v2',
+      version: 3,
+      // v3: default hall names changed to Kenz 1 / Kenz 2; keep user data, rename untouched defaults only.
+      migrate: (persisted, version) => {
+        const st = persisted as Store;
+        if (version < 3 && st?.halls) {
+          const map: Record<string, [string, string]> = {
+            h1: ['قاعة الفخامة الحديثة', 'Kenz 1'],
+            h2: ['قاعة الملكي الكلاسيكي', 'Kenz 2'],
+            h3: ['قاعة الأناقة الهادئة', 'قاعة 3 (اسم مؤقت)'],
+          };
+          const byOld = Object.fromEntries(Object.values(map));
+          st.halls = st.halls.map((h) => (map[h.id] && h.name === map[h.id][0] ? { ...h, name: map[h.id][1] } : h));
+          st.inventory = st.inventory?.map((i) => (byOld[i.location] ? { ...i, location: byOld[i.location] } : i));
+        }
+        return st;
+      },
+    },
   ),
 );

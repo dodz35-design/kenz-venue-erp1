@@ -2,9 +2,9 @@ import type { Booking, Customer, Expense, Hall, InventoryItem, Plan, Slot, Stock
 import { addDays, mulberry32, pad, todayISO, toISO } from '../lib/utils';
 
 export const HALLS: Hall[] = [
-  { id: 'h1', name: 'قاعة الفخامة الحديثة', style: 'ثريات كريستالية ورخام إيطالي', minGuests: 200, maxGuests: 500 },
-  { id: 'h2', name: 'قاعة الملكي الكلاسيكي', style: 'نقوش ذهبية وأعمدة رومانية', minGuests: 100, maxGuests: 300 },
-  { id: 'h3', name: 'قاعة الأناقة الهادئة', style: 'تصميم أبيض وزهور طبيعية', minGuests: 50, maxGuests: 200 },
+  { id: 'h1', name: 'Kenz 1', style: 'ثريات كريستالية ورخام إيطالي', minGuests: 200, maxGuests: 500 },
+  { id: 'h2', name: 'Kenz 2', style: 'نقوش ذهبية وأعمدة رومانية', minGuests: 100, maxGuests: 300 },
+  { id: 'h3', name: 'قاعة 3 (اسم مؤقت)', style: 'تصميم أبيض وزهور طبيعية', minGuests: 50, maxGuests: 200 },
 ];
 
 export const PLANS: Plan[] = [
@@ -273,21 +273,21 @@ export function buildSeed(): SeedData {
 
   const inventory: InventoryItem[] = [
     { id: 'i1', name: 'كراسي تيفاني ذهبي', category: 'أثاث', unit: 'كرسي', qty: 820, minQty: 700, location: 'المخزن الرئيسي', unitCost: 650 },
-    { id: 'i2', name: 'كراسي نابليون شفافة', category: 'أثاث', unit: 'كرسي', qty: 260, minQty: 300, location: 'قاعة الأناقة الهادئة', unitCost: 900 },
+    { id: 'i2', name: 'كراسي نابليون شفافة', category: 'أثاث', unit: 'كرسي', qty: 260, minQty: 300, location: 'قاعة 3 (اسم مؤقت)', unitCost: 900 },
     { id: 'i3', name: 'طاولات دائرية (10 أفراد)', category: 'أثاث', unit: 'طاولة', qty: 92, minQty: 80, location: 'المخزن الرئيسي', unitCost: 2400 },
     { id: 'i4', name: 'طاولات بوفيه مستطيلة', category: 'أثاث', unit: 'طاولة', qty: 34, minQty: 20, location: 'المخزن الرئيسي', unitCost: 1800 },
     { id: 'i5', name: 'مفارش ساتان أبيض', category: 'مفروشات', unit: 'مفرش', qty: 140, minQty: 160, location: 'المخزن الرئيسي', unitCost: 220 },
-    { id: 'i6', name: 'مفارش مخمل بورجوندي', category: 'مفروشات', unit: 'مفرش', qty: 64, minQty: 40, location: 'قاعة الملكي الكلاسيكي', unitCost: 380 },
+    { id: 'i6', name: 'مفارش مخمل بورجوندي', category: 'مفروشات', unit: 'مفرش', qty: 64, minQty: 40, location: 'Kenz 2', unitCost: 380 },
     { id: 'i7', name: 'أطقم أطباق صيني', category: 'أدوات ضيافة', unit: 'طقم', qty: 940, minQty: 800, location: 'المطبخ', unitCost: 140 },
     { id: 'i8', name: 'كاسات كريستال', category: 'أدوات ضيافة', unit: 'كاس', qty: 1180, minQty: 1300, location: 'المطبخ', unitCost: 45 },
     { id: 'i9', name: 'شمعدانات ذهبية', category: 'ديكور', unit: 'قطعة', qty: 126, minQty: 100, location: 'المخزن الرئيسي', unitCost: 350 },
     { id: 'i10', name: 'باقات ورد صناعي', category: 'ديكور', unit: 'باقة', qty: 410, minQty: 250, location: 'المخزن الرئيسي', unitCost: 120 },
-    { id: 'i11', name: 'سماعات JBL احترافية', category: 'صوتيات', unit: 'سماعة', qty: 12, minQty: 8, location: 'قاعة الفخامة الحديثة', unitCost: 18500 },
-    { id: 'i12', name: 'ميكروفونات لاسلكية', category: 'صوتيات', unit: 'ميكروفون', qty: 7, minQty: 10, location: 'قاعة الفخامة الحديثة', unitCost: 4200 },
-    { id: 'i13', name: 'كشافات LED متحركة', category: 'إضاءة', unit: 'كشاف', qty: 44, minQty: 30, location: 'قاعة الفخامة الحديثة', unitCost: 7800 },
+    { id: 'i11', name: 'سماعات JBL احترافية', category: 'صوتيات', unit: 'سماعة', qty: 12, minQty: 8, location: 'Kenz 1', unitCost: 18500 },
+    { id: 'i12', name: 'ميكروفونات لاسلكية', category: 'صوتيات', unit: 'ميكروفون', qty: 7, minQty: 10, location: 'Kenz 1', unitCost: 4200 },
+    { id: 'i13', name: 'كشافات LED متحركة', category: 'إضاءة', unit: 'كشاف', qty: 44, minQty: 30, location: 'Kenz 1', unitCost: 7800 },
     { id: 'i14', name: 'ماكينات دخان', category: 'إضاءة', unit: 'ماكينة', qty: 3, minQty: 3, location: 'المخزن الرئيسي', unitCost: 6500 },
     { id: 'i15', name: 'سجاد أحمر للممشى', category: 'مفروشات', unit: 'رول', qty: 6, minQty: 4, location: 'المخزن الرئيسي', unitCost: 3200 },
-    { id: 'i16', name: 'كوشة ملكية مذهبة', category: 'ديكور', unit: 'كوشة', qty: 3, minQty: 2, location: 'قاعة الملكي الكلاسيكي', unitCost: 45000 },
+    { id: 'i16', name: 'كوشة ملكية مذهبة', category: 'ديكور', unit: 'كوشة', qty: 3, minQty: 2, location: 'Kenz 2', unitCost: 45000 },
   ];
   const stockMoves: StockMove[] = [
     { id: id('m'), itemId: 'i8', date: addDays(today, -12), delta: -64, reason: 'كسر وهالك — حفلات الشهر' },

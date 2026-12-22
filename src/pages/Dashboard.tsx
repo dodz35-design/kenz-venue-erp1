@@ -6,6 +6,7 @@ import { ExpenseAnalysis, RecentExpensesButton, SubscriptionsList } from '../com
 import { AvailabilityCalendar } from '../components/AvailabilityCalendar';
 import { BookingsTable } from '../components/BookingsTable';
 import { StatCard } from '../components/ui';
+import { HallsButton } from '../components/HallsModal';
 import { NAV } from '../lib/nav';
 import { go } from '../lib/router';
 import { VENUE } from '../lib/constants';
@@ -47,7 +48,7 @@ export default function Dashboard() {
         <div className="relative max-w-2xl">
           <span className="inline-block rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-primary-100">{VENUE.name} · {VENUE.nameEn}</span>
           <h1 className="mt-3 text-2xl font-bold leading-snug sm:text-4xl">منظومة متكاملة لإدارة قاعتك باحترافية</h1>
-          <p className="mt-2 text-sm text-primary-100 sm:text-base">الحجوزات، العملاء، الموردين، المشتريات، المخازن والتقارير المالية — في لوحة تحكم واحدة لقاعات الفخامة الحديثة والملكي الكلاسيكي والأناقة الهادئة.</p>
+          <p className="mt-2 text-sm text-primary-100 sm:text-base">الحجوزات، العملاء، الموردين، المشتريات، المخازن والتقارير المالية — في لوحة تحكم واحدة لقاعات {s.halls.map((h) => h.name).join('، ')}.</p>
           <div className="mt-5 flex flex-wrap gap-2">
             <button className="btn bg-white text-primary-800 hover:bg-primary-50" onClick={() => open({ kind: 'booking' })}><CalendarPlus size={16} />حجز جديد</button>
             <RecentExpensesButton />
@@ -72,7 +73,10 @@ export default function Dashboard() {
       <div className="card">
         <div className="card-header">
           <h2 className="card-title"><LayoutGrid size={18} className="text-primary-600" />لوحة القاعات — كل المناسبات</h2>
-          <button className="btn-primary btn-sm" onClick={() => open({ kind: 'booking' })}><CalendarPlus size={14} />حجز جديد</button>
+          <div className="flex gap-2">
+            <HallsButton />
+            <button className="btn-primary btn-sm" onClick={() => open({ kind: 'booking' })}><CalendarPlus size={14} />حجز جديد</button>
+          </div>
         </div>
         <BookingsTable bookings={s.bookings} pageSize={10} />
       </div>
